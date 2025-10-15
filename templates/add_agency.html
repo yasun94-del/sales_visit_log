@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Add Agency</h1>
+<form method="post" class="mt-3">
+  <div class="mb-3">
+    <label class="form-label">Agency Name</label>
+    <input class="form-control" name="agency_name" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Location</label>
+    <input class="form-control" name="location">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input class="form-control" name="phone">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" name="email" type="email">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Type</label>
+    <input class="form-control" name="type">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea class="form-control" name="notes"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Save Agency</button>
+</form>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1>Add Visit</h1>
+<form method="post" class="mt-3">
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Date</label>
+      <input class="form-control" type="date" name="visit_date" required>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Agency</label>
+      <select id="agencySelect" class="form-select" name="agency_id" required>
+        <option value="">-- Select Agency --</option>
+        {% for a in agencies %}
+          <option value="{{ a.agency_id }}">{{ a.agency_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Sales Rep</label>
+      <input class="form-control" name="sales_rep">
+    </div>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Staff Met (choose one or more)</label>
+    <select id="staffSelect" class="form-select" name="staff_ids" multiple size="6">
+      <!-- options will be populated by JS when agency is chosen -->
+      {% for s in all_staff %}
+        <option value="{{ s.staff_id }}">{{ s.staff_name }} ({{ s.agency_id }})</option>
+      {% endfor %}
+    </select>
+    <div class="form-text">Hold Ctrl (or Cmd) to select multiple, or use mouse on mobile.</div>
+  </div>
+   <div class="mb-3">
+    <label for="sales_type" class="form-label">Sales Type</label>
+    <select class="form-select" name="sales_type" id="sales_type" required>
+      <option value="Visit">Visit</option>
+      <option value="Call">Call</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Purpose</label>
+    <input class="form-control" name="purpose">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Remarks</label>
+    <textarea class="form-control" name="remarks"></textarea>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Follow-up</label>
+    <input class="form-control" name="follow_up">
+  </div>
+
+  <button class="btn btn-primary" type="submit">Save Visit</button>
+</form>
+
+<script>
+  // When agency changes, fetch staff for that agency and populate staffSelect
+  document.getElementById('agencySelect').addEventListener('change', async function () {
+    const agencyId = this.value;
+    const staffSelect = document.getElementById('staffSelect');
+
+    // if no agency selected, show all staff (or clear)
+    if (!agencyId) {
+      // keep all options (already rendered). Alternatively clear:
+      // staffSelect.innerHTML = '';
+      return;
+    }
+
+    try {
+      const resp = await fetch('/api/staff/' + agencyId);
+      const staff = await resp.json();
+
+      // clear current options
+      staffSelect.innerHTML = '';
+
+      // add returned staff
+      staff.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.staff_id;
+        opt.text = s.staff_name;
+        staffSelect.appendChild(opt);
+      });
+    } catch (err) {
+      console.error('Failed loading staff', err);
+    }
+  });
+</script>
+{% endblock %}

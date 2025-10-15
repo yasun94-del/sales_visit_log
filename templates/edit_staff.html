@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Edit Staff</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Staff Name</label>
+    <input class="form-control" name="staff_name" value="{{ staff.staff_name }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Designation</label>
+    <input class="form-control" name="designation" value="{{ staff.designation }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input class="form-control" name="phone" value="{{ staff.phone }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" type="email" name="email" value="{{ staff.email }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Agency</label>
+    <select name="agency_id" class="form-select">
+      <option value="">-- Select Agency --</option>
+      {% for a in agencies %}
+        <option value="{{ a.agency_id }}" {% if a.agency_id == staff.agency_id %}selected{% endif %}>
+          {{ a.agency_name }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a href="/list-staff" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

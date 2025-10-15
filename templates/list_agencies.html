@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="mb-3">Manage Agencies</h2>
+<a href="/add-agency" class="btn btn-success mb-3">Add Agency</a>
+
+<!-- Search box -->
+<div class="mb-3">
+  <input class="form-control" id="agencySearch" type="text" placeholder="Search agencies...">
+</div>
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th>Type</th>
+      <th>Notes</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in agencies %}
+    <tr>
+      <td>{{ a.agency_name }}</td>
+      <td>{{ a.location }}</td>
+      <td>{{ a.phone }}</td>
+      <td>{{ a.email }}</td>
+      <td>{{ a.type }}</td>
+      <td>{{ a.notes }}</td>
+      <td>
+        <a href="/edit-agency/{{ a.agency_id }}" class="btn btn-sm btn-warning">Edit</a>
+        <form action="/delete-agency/{{ a.agency_id }}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+const agencySearch = document.getElementById('agencySearch');
+agencySearch.addEventListener('keyup', function() {
+  const filter = agencySearch.value.toLowerCase();
+  const rows = document.querySelectorAll('table tbody tr');
+  rows.forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(filter) ? '' : 'none';
+  });
+});
+</script>
+
+{% endblock %}

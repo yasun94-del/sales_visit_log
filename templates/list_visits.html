@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="mb-3">Manage Visits</h2>
+
+<div class="mb-3">
+  <input class="form-control" id="visitSearch" type="text" placeholder="Search visits...">
+</div>
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Date</th>
+      <th>Agency</th>
+      <th>Sales Type</th>
+      <th>Staff Met</th>
+      <th>Purpose</th>
+      <th>Remarks</th>
+      <th>Follow Up</th>
+      <th>Sales Rep</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in visits %}
+    <tr class="{% if v.follow_up %}table-warning{% endif %}">
+      <td>{{ v.visit_date }}</td>
+      <td>{{ v.agency_name or '-' }}</td>
+      <td>{{ v.sales_type or '-' }}</td>
+      <td>{{ v.staff_names or '-' }}</td>
+      <td>{{ v.purpose or '-' }}</td>
+      <td>{{ v.remarks or '-' }}</td>
+      <td>{{ v.follow_up or '-' }}</td>
+      <td>{{ v.sales_rep or '-' }}</td>
+      <td>
+        <a href="/edit-visit/{{ v.visit_id }}" class="btn btn-sm btn-warning">Edit</a>
+        <form action="/delete-visit/{{ v.visit_id }}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+const searchInput = document.getElementById('visitSearch');
+searchInput.addEventListener('keyup', function() {
+  const filter = searchInput.value.toLowerCase();
+  const rows = document.querySelectorAll('table tbody tr');
+  rows.forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(filter) ? '' : 'none';
+  });
+});
+</script>
+
+{% endblock %}

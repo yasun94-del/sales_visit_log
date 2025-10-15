@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="mb-3">Manage Staff</h2>
+<a href="/add-staff" class="btn btn-success mb-3">Add Staff</a>
+
+<!-- Search box -->
+<div class="mb-3">
+  <input class="form-control" id="staffSearch" type="text" placeholder="Search staff...">
+</div>
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Name</th>
+      <th>Designation</th>
+      <th>Phone</th>
+      <th>Email</th>
+      <th>Agency</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for s in staff_list %}
+    <tr>
+      <td>{{ s.staff_name }}</td>
+      <td>{{ s.designation }}</td>
+      <td>{{ s.phone }}</td>
+      <td>{{ s.email }}</td>
+      <td>{{ s.agency_name or '-' }}</td>
+      <td>
+        <a href="/edit-staff/{{ s.staff_id }}" class="btn btn-sm btn-warning">Edit</a>
+        <form action="/delete-staff/{{ s.staff_id }}" method="post" style="display:inline;" onsubmit="return confirm('Are you sure?');">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+const staffSearch = document.getElementById('staffSearch');
+staffSearch.addEventListener('keyup', function() {
+  const filter = staffSearch.value.toLowerCase();
+  const rows = document.querySelectorAll('table tbody tr');
+  rows.forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(filter) ? '' : 'none';
+  });
+});
+</script>
+
+{% endblock %}

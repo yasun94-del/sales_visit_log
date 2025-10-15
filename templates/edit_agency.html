@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Edit Agency</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Agency Name</label>
+    <input class="form-control" name="agency_name" value="{{ agency.agency_name }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Location</label>
+    <input class="form-control" name="location" value="{{ agency.location }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Phone</label>
+    <input class="form-control" name="phone" value="{{ agency.phone }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input class="form-control" type="email" name="email" value="{{ agency.email }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Type</label>
+    <input class="form-control" name="type" value="{{ agency.type }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Notes</label>
+    <textarea class="form-control" name="notes">{{ agency.notes }}</textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Save</button>
+  <a href="/list-agencies" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

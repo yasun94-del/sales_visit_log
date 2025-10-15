@@ -1,0 +1,89 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h1 class="mb-4">Dashboard</h1>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+  <div class="col-md-3 mb-2">
+    <div class="card text-bg-primary h-100">
+      <div class="card-body">
+        <h5 class="card-title">Total Agencies</h5>
+        <p class="card-text fs-3">{{ agencies|length }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-2">
+    <div class="card text-bg-secondary h-100">
+      <div class="card-body">
+        <h5 class="card-title">Total Staff</h5>
+        <p class="card-text fs-3">{{ staff_list|length }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-2">
+    <div class="card text-bg-success h-100">
+      <div class="card-body">
+        <h5 class="card-title">Total Visits</h5>
+        <p class="card-text fs-3">{{ visits|length }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-2">
+    <div class="card text-bg-danger h-100">
+      <div class="card-body">
+        <h5 class="card-title">Follow-Up Needed</h5>
+        <p class="card-text fs-3">{{ visits|selectattr("follow_up")|select|list|length }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Search/filter Recent Visits -->
+<div class="mb-3">
+  <input class="form-control" id="visitSearch" type="text" placeholder="Search recent visits...">
+</div>
+
+<!-- Recent Visits Table -->
+<h2 class="mb-3">Recent Visits</h2>
+<table class="table table-striped table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th>Date</th>
+      <th>Agency</th>
+      <th>Sales Type</th>
+      <th>Staff Met</th>
+      <th>Purpose</th>
+      <th>Remarks</th>
+      <th>Follow Up</th>
+      <th>Sales Rep</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in visits[:10] %}
+    <tr class="{% if v.follow_up %}table-warning{% endif %}">
+      <td>{{ v.visit_date }}</td>
+      <td>{{ v.agency_name or '-' }}</td>
+      <td>{{ v.sales_type or '-' }}</td>
+      <td>{{ v.staff_names or '-' }}</td>
+      <td>{{ v.purpose or '-' }}</td>
+      <td>{{ v.remarks or '-' }}</td>
+      <td>{{ v.follow_up or '-' }}</td>
+      <td>{{ v.sales_rep or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+const searchInput = document.getElementById('visitSearch');
+searchInput.addEventListener('keyup', function() {
+  const filter = searchInput.value.toLowerCase();
+  const rows = document.querySelectorAll('table tbody tr');
+  rows.forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(filter) ? '' : 'none';
+  });
+});
+</script>
+
+{% endblock %}
